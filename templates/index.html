@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPC 출현 알림</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>NPC 출현 알림</h1>
+        
+        <div class="sync-info">
+            <span class="sync-status">🔄 실시간 동기화 중...</span>
+            <small>모든 사용자가 동일한 상태를 공유합니다</small>
+        </div>
+        
+        <div class="auth-status" id="auth-status">
+            <span class="auth-indicator">🔒 인증 필요</span>
+            <small>비밀번호를 입력하여 아이콘을 제어할 수 있습니다</small>
+        </div>
+        
+        <div class="icons-container">
+            <div class="icon-item">
+                <div class="icon red-icon" id="red-icon">🔴</div>
+                <div class="toggle-container">
+                    <span class="status" id="red-status">OFF</span>
+                    <button class="toggle-btn" onclick="toggleIcon('red')" id="red-btn" disabled title="비밀번호 인증 후 사용 가능">ON/OFF</button>
+                </div>
+            </div>
+            
+            <div class="icon-item">
+                <div class="icon blue-icon" id="blue-icon">🔵</div>
+                <div class="toggle-container">
+                    <span class="status" id="blue-status">OFF</span>
+                    <button class="toggle-btn" onclick="toggleIcon('blue')" id="blue-btn" disabled title="비밀번호 인증 후 사용 가능">ON/OFF</button>
+                </div>
+            </div>
+            
+            <div class="icon-item">
+                <div class="icon white-icon" id="white-icon">⚪</div>
+                <div class="toggle-container">
+                    <span class="status" id="white-status">OFF</span>
+                    <button class="toggle-btn" onclick="toggleIcon('white')" id="white-btn" disabled title="비밀번호 인증 후 사용 가능">ON/OFF</button>
+                </div>
+            </div>
+            
+            <div class="icon-item">
+                <div class="icon black-icon" id="black-icon">⚫</div>
+                <div class="toggle-container">
+                    <span class="status" id="black-status">OFF</span>
+                    <button class="toggle-btn" onclick="toggleIcon('black')" id="black-btn" disabled title="비밀번호 인증 후 사용 가능">ON/OFF</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="password-section">
+            <h3>관리자 인증</h3>
+            <div class="password-form">
+                <input type="password" id="password-input" placeholder="비밀번호를 입력하세요" maxlength="10">
+                <button onclick="verifyPassword()">인증</button>
+            </div>
+            <div id="auth-message"></div>
+        </div>
+        
+        <div class="connection-info">
+            <p><strong>외부 접속 주소:</strong></p>
+            <code id="external-url">로딩 중...</code>
+            <button onclick="copyUrl()" class="copy-btn">주소 복사</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

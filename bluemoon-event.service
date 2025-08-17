@@ -1,0 +1,15 @@
+[Unit]
+Description=Bluemoon Event Flask Application
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/bluemoon-event
+Environment=PATH=/home/ec2-user/miniconda3/envs/bluemoon-event/bin
+ExecStart=/home/ec2-user/miniconda3/envs/bluemoon-event/bin/python app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target 

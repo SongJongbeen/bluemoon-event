@@ -1,0 +1,17 @@
+[Unit]
+Description=Cloudflare Tunnel for Bluemoon Event
+After=network.target bluemoon-event.service
+Wants=bluemoon-event.service
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/bluemoon-event
+ExecStart=/home/ec2-user/bluemoon-event/cloudflared tunnel --url http://localhost:5000
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/ec2-user/bluemoon-event/cloudflare.log
+StandardError=append:/home/ec2-user/bluemoon-event/cloudflare.log
+
+[Install]
+WantedBy=multi-user.target 
