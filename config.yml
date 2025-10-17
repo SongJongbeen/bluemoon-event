@@ -1,0 +1,9 @@
+tunnel: 8a49e50f-7c6b-40fb-aaf3-cfae00e59da2
+credentials-file: /home/ec2-user/.cloudflared/8a49e50f-7c6b-40fb-aaf3-cfae00e59da2.json
+
+ingress:
+  - hostname: bluemoon-event.com
+    service: http://localhost:5000
+  - hostname: www.bluemoon-event.com
+    service: http://localhost:5000
+  - service: http_status:404 
