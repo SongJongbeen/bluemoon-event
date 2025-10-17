@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}루나 길드 공청회{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">루나 길드</h1>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}" class="nav-link">운영진의 편지</a></li>
+                <li><a href="{{ url_for('materials') }}" class="nav-link">공청회 자료</a></li>
+                <li><a href="{{ url_for('roadmap') }}" class="nav-link">루나 길드 로드맵</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>2025 루나 길드 공청회</p>
+    </footer>
+</body>
+</html>

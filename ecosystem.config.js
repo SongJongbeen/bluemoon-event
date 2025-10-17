@@ -1,38 +1,21 @@
 module.exports = {
-  apps: [
-    {
+    apps: [{
       name: 'bluemoon-event',
-      script: 'app.py',
+      script: '/home/ec2-user/miniconda3/envs/bluemoon-event/bin/gunicorn',
+      args: '-w 4 -b 127.0.0.1:8000 app:app',
       cwd: '/home/ec2-user/bluemoon-event',
-      interpreter: '/home/ec2-user/miniconda3/envs/bluemoon-event/bin/python',
-      env: {
-        NODE_ENV: 'production',
-        PORT: 5000
-      },
+      interpreter: 'none',
       instances: 1,
       autorestart: true,
       watch: false,
       max_memory_restart: '1G',
-      log_file: './logs/combined.log',
-      out_file: './logs/out.log',
-      error_file: './logs/error.log',
-      log_date_format: 'YYYY-MM-DD HH:mm:ss Z'
-    },
-    {
-      name: 'cloudflare-tunnel',
-      script: './cloudflared',
-      args: 'tunnel --config config.yml run bluemoon-event',
-      cwd: '/home/ec2-user/bluemoon-event',
       env: {
-        NODE_ENV: 'production'
+        FLASK_ENV: 'production'
       },
-      instances: 1,
-      autorestart: true,
-      watch: false,
-      log_file: './logs/cloudflare.log',
-      out_file: './logs/cloudflare-out.log',
-      error_file: './logs/cloudflare-error.log',
-      log_date_format: 'YYYY-MM-DD HH:mm:ss Z'
-    }
-  ]
-}; 
+      error_file: '/home/ec2-user/bluemoon-event/logs/error.log',
+      out_file: '/home/ec2-user/bluemoon-event/logs/out.log',
+      log_file: '/home/ec2-user/bluemoon-event/logs/combined.log',
+      time: true
+    }]
+  };
+  
