@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}마니또 조회{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>마니또 조회</h1>
+    <p class="warning">⚠️ 본인이 아닌 닉네임을 절대 입력하지 말아주세요!</p>
+    
+    <form id="manittoForm">
+        <div class="form-group">
+            <label for="nickname">내 닉네임:</label>
+            <input type="text" id="nickname" name="nickname" placeholder="닉네임을 입력하세요" required>
+        </div>
+        <button type="submit" class="btn-submit">조회하기</button>
+    </form>
+    
+    <div id="result" style="display: none;">
+        <div id="resultContent"></div>
+    </div>
+</div>
+
+<style>
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+.container h1 {
+    color: #FFFFFF;
+    margin-bottom: 30px;  /* 아래 간격 추가 */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #FFFFFF;
+}
+
+.warning {
+    color: #d32f2f;
+    font-weight: bold;
+    background: #ffebee;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: #4CAF50;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: #45a049;
+}
+
+.btn-submit:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+#result {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-success {
+    background: #e8f5e9;
+    border: 2px solid #4CAF50;
+}
+
+.result-error {
+    background: #ffebee;
+    border: 2px solid #f44336;
+}
+
+.result-used {
+    background: #fff3e0;
+    border: 2px solid #ff9800;
+}
+
+#resultContent {
+    font-size: 18px;
+    text-align: center;
+}
+
+.manitto-name {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2e7d32;
+    margin: 15px 0;
+}
+</style>
+
+<script>
+document.getElementById('manittoForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const nickname = document.getElementById('nickname').value.trim();
+    const submitBtn = e.target.querySelector('.btn-submit');
+    const resultDiv = document.getElementById('result');
+    const resultContent = document.getElementById('resultContent');
+    
+    // 버튼 비활성화
+    submitBtn.disabled = true;
+    submitBtn.textContent = '조회중...';
+    
+    try {
+        const response = await fetch('/api/query', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ subject: nickname })
+        });
+        
+        const data = await response.json();
+        
+        // 결과 표시
+        resultDiv.style.display = 'block';
+        resultDiv.className = '';
+        
+        if (data.status === 'success') {
+            resultDiv.classList.add('result-success');
+            resultContent.innerHTML = `
+                <p>🎉 당신의 마니또는...</p>
+                <div class="manitto-name">${data.object}</div>
+                <p>님입니다!</p>
+            `;
+        } else if (data.status === 'used') {
+            resultDiv.classList.add('result-used');
+            resultContent.innerHTML = `
+                <p>⚠️ ${data.message}</p>
+                <p>한 번만 조회 가능합니다.</p>
+                <p>염존 혹은 도하나에게 오픈채팅 주세요!</p>
+            `;
+        } else {
+            resultDiv.classList.add('result-error');
+            resultContent.innerHTML = `
+                <p>❌ ${data.message}</p>
+            `;
+        }
+        
+    } catch (error) {
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-error';
+        resultContent.innerHTML = `
+            <p>❌ 오류가 발생했습니다</p>
+            <p>${error.message}</p>
+        `;
+    } finally {
+        // 버튼 다시 활성화
+        submitBtn.disabled = false;
+        submitBtn.textContent = '조회하기';
+    }
+});
+</script>
+{% endblock %}

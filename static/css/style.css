@@ -65,13 +65,13 @@ body {
 }
 
 /* 편지 디자인 */
-.letter-container {
+.rules-container {
     display: flex;
     justify-content: center;
     padding: 2rem 0;
 }
 
-.letter {
+.rules {
     background: white;
     padding: 3rem;
     border-radius: 10px;
@@ -80,25 +80,25 @@ body {
     width: 100%;
 }
 
-.letter-header {
+.rules-header {
     text-align: center;
     margin-bottom: 2rem;
     padding-bottom: 1.5rem;
     border-bottom: 2px solid #667eea;
 }
 
-.letter-header h2 {
+.rules-header h2 {
     font-size: 2rem;
     color: #667eea;
     margin-bottom: 0.5rem;
 }
 
-.letter-date {
+.rules-date {
     color: #666;
     font-style: italic;
 }
 
-.letter-content {
+.rules-content {
     white-space: pre-line;
     font-size: 1.1rem;
     line-height: 1.8;
@@ -106,7 +106,7 @@ body {
     color: #444;
 }
 
-.letter-signature {
+.rules-signature {
     text-align: right;
     font-weight: 600;
     color: #667eea;
@@ -256,7 +256,7 @@ footer {
         text-align: center;
     }
     
-    .letter {
+    .rules {
         padding: 2rem 1.5rem;
     }
     
