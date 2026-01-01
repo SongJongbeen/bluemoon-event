@@ -83,9 +83,9 @@ def retriever():
 @app.route('/api/query', methods=['POST'])
 def query_manitto():
     """마니또 조회 API"""
-    return jsonify({'status': 'error', 'message': '아직 오픈 시간이 아닙니다'})
     try:
         subject = request.json.get('subject', '').strip()
+        return jsonify({'status': 'error', 'message': '이벤트가 종료되었습니다.'})
         
         if not subject:
             return jsonify({'status': 'error', 'message': '닉네임을 입력해주세요'})
